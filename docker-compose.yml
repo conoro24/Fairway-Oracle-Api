@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fairway-oracle-db
+    environment:
+      POSTGRES_DB: fairway_oracle
+      POSTGRES_USER: fairway
+      POSTGRES_PASSWORD: fairway_local_pw
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
