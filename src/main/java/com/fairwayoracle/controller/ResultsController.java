@@ -97,7 +97,7 @@ public class ResultsController {
 
     // -----------------------------------------------------------------------
     // Tournament field — player names entered in a specific tournament + year
-    // Priority: DB results (completed tournaments) → ESPN current-week API → empty list
+    // Priority: DB results (completed) → ESPN current-week API (Tuesday onwards) → empty list
     // -----------------------------------------------------------------------
 
     @GetMapping("/tournaments/{tournId}/field")
@@ -112,18 +112,18 @@ public class ResultsController {
             return dbNames;
         }
 
-        // No DB data for this year — try ESPN for the current week's live field
+        // No DB data — fall back to ESPN current-week field (reliable from Tuesday onwards)
         if (y == LocalDate.now().getYear()) {
             return fetchEspnCurrentField();
         }
 
-        // Future tournament or unknown — return empty (frontend shows all players)
         return List.of();
     }
 
     /**
-     * Calls the ESPN public scoreboard API and returns the competitor display names
-     * for the current week's PGA Tour event.
+     * Calls the ESPN public scoreboard API and returns competitor display names
+     * for the current week's PGA Tour event. Reliable from Tuesday onwards once
+     * ESPN has switched from the prior week's completed event.
      */
     private List<String> fetchEspnCurrentField() {
         try {
